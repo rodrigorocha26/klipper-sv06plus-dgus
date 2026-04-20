@@ -346,7 +346,7 @@ class T5UID1:
         self._t5uid1_write_cmd = self.mcu.lookup_command(
             "t5uid1_write oid=%c command=%c data=%*s", cq=cmd_queue)
 
-        self.mcu.register_response(self._handle_t5uid1_received,
+        self.mcu._serial.register_response(self._handle_t5uid1_received,
                                    "t5uid1_received")
 
     def _handle_ready(self):
